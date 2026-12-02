@@ -87,6 +87,10 @@ python3 -I works/welbuk-24/tools/busy-map.py
   placed on calm cells.
 
 ### 2.3 Lettering
+> **Read `LETTERING-FINDINGS.md` first.** welbuk-24's first lettering pass made flat pill balloons
+> that covered the art. Plan the text space before drawing, use size 26 in short lines (round balloons),
+> and never let balloons cover art as a fallback.
+
 ```bash
 node works/welbuk-24/tools/build-script.mjs
 node works/welbuk-24/tools/check-layout.mjs

@@ -144,7 +144,8 @@ function busyIndex(pid) {
 }
 // Extra keep-clear rectangles (page coordinates) per panel, e.g. the composited logo.
 const PROTECT = { '24': { 3: [[838, 946, 132, 120]] } };
-const OV = JSON.parse(fs.existsSync(`${W}/tools/overrides.json`) ? fs.readFileSync(`${W}/tools/overrides.json`, 'utf8') : '{}');
+// v2 overrides (the v1 file tools/overrides.json was measured for the old compact balloons).
+const OV = JSON.parse(fs.existsSync(`${W}/tools/overrides-v2.json`) ? fs.readFileSync(`${W}/tools/overrides-v2.json`, 'utf8') : '{}');
 
 // ---- wrapping and placement ----------------------------------------------------------------
 function wrap(text, maxPx, fs) {
@@ -163,6 +164,7 @@ const ROLES = ['提示', '始動', '反応', '期待', '転換', '決定', '余�
 const roleFor = (pi, n) => (pi === 0 ? '提示' : pi === n - 1 ? '余韻' : pi === 1 ? '始動' : '反応');
 
 const pages = [];
+const NOSPOT = [];
 for (const art of artPages) {
   const pid = art.id;
   const pd = panelsData[pid];
@@ -187,17 +189,23 @@ for (const art of artPages) {
     const placed = [];
     const dialogue = items.map((it, idx) => {
       const isSpeech = it.speaker !== 'narration' && it.speaker !== 'label';
-      const maxW0 = Math.min(isSpeech ? 520 : 600, pw - 40);
+      // Lettering v2 (2026-12-02, see LETTERING-FINDINGS.md): full-size text (26, falling back to 24)
+      // with normal padding, lines wrapped NARROW first so speech balloons come out round like the first
+      // book, and a hard cap on how much drawn detail a balloon may cover. Nothing is ever placed over
+      // the art as a last resort: an item without a clean spot is reported (NO SPOT) and must be fixed
+      // by an override, a shorter line or a different panel.
+      const WIDTHS = isSpeech ? [190, 220, 250, 290, 340, 400] : [260, 320, 380, 450, 540];
+      const widths = WIDTHS.filter((v) => v <= pw - 40);
+      const tries = [];
+      for (const fsz of it.fontSize ? [it.fontSize] : [26, 24]) for (const LIM of (process.env.LIMS || '0.02,0.05,0.1,0.2,0.3').split(',').map(Number)) for (const mw of widths) tries.push([fsz, LIM, mw]);
       let d, bw, bh, x, dy;
-      outer: for (const LIM of [0.03, 0.08, 0.15, 0.25, 0.4, 1.01]) for (const f of [1, 0.8, 0.65, 0.5, 0.42, 0.36]) {
-      const fsz = it.fontSize || 21;
-      d = { speaker: it.speaker, text: it.text, textColumns: it.cols ? it.cols.map((c, i, arr) => (i < arr.length - 1 ? c + ' ' : c)) : wrap(it.text, Math.round(maxW0 * f), fsz), textDirection: 'horizontal', side: 'left' };
-      d.fontSize = fsz;
-      d.compact = true;
+      outer: for (const [fsz, LIM, mw] of tries) {
+      d = { speaker: it.speaker, text: it.text, textColumns: it.cols ? it.cols.map((c, i, arr) => (i < arr.length - 1 ? c + ' ' : c)) : wrap(it.text, mw, fsz), textDirection: 'horizontal', side: 'left' };
+      if (fsz !== 26) d.fontSize = fsz;
       [, , bw, bh] = box({ rect }, { ...d, x: 0, dy: 0 });
       const ov = OV[pid]?.[pi]?.[idx];
       const faces = [...Object.values(speakers).filter((q) => q.face).map((q) => q.face), ...(PROTECT[pid]?.[pi] || [])];
-      const hit = (a, b) => a[0] < b[0] + b[2] + 6 && b[0] < a[0] + a[2] + 6 && a[1] < b[1] + b[3] + 6 && b[1] < a[1] + a[3] + 6;
+      const hit = (a, b, m = 12) => a[0] < b[0] + b[2] + m && b[0] < a[0] + a[2] + m && a[1] < b[1] + b[3] + m && b[1] < a[1] + a[3] + m;
       if (ov) ({ x, dy } = ov);
       else if (it.place === 'bottom-right') { x = pw - bw - 12; dy = ph - bh - 12; }
       else {
@@ -206,8 +214,8 @@ for (const art of artPages) {
         const prev = placed.length ? placed[placed.length - 1] : null;
         let best = null;
         {
-        for (let yy = py + 8; yy + bh <= py + ph - 8; yy += 6)
-          for (let xx = px + 8; xx + bw <= px + pw - 8; xx += 6) {
+        for (let yy = py + 14; yy + bh <= py + ph - 14; yy += 6)
+          for (let xx = px + 14; xx + bw <= px + pw - 14; xx += 6) {
             const b = [xx, yy, bw, bh];
             if (faces.some((f) => hit(b, f))) continue;
             const bz = busy(b);
@@ -223,6 +231,8 @@ for (const art of artPages) {
             let bad = false;
             if (isSpeech && sp && sp.kind !== 'offscreen') {
               const t = tailGeometry(pobj, { ...d, x: xx - px, dy: yy - py });
+              // short tails only: the balloon must sit close to the speaker's mouth
+              if (t && Math.hypot(sp.anchor[0] - t.base[0], sp.anchor[1] - t.base[1]) > Number(process.env.TAILMAX || 150)) bad = true;
               if (t && (faces.some((f) => segmentEntry(t.base, t.tip, f) !== null) || placed.some((q) => segmentEntry(t.base, t.tip, [q[0] + px, q[1] + py, q[2], q[3]]) !== null))) bad = true;
             }
             if (!bad) for (const q of placed) if (q[4] && segmentEntry(q[4].base, q[4].tip, b) !== null) { bad = true; break; }
@@ -241,7 +251,7 @@ for (const art of artPages) {
       }
       break outer;
       }
-      if (x === undefined) { x = 10; dy = 10; console.log(`NO SPOT ${pid}-${pi + 1}#${idx} ${it.speaker}`); }
+      if (x === undefined) { x = 14; dy = 14; NOSPOT.push(`${pid}-${pi + 1}#${idx} ${it.speaker}: ${it.text}`); }
       const cover = busy([px + x, py + dy, bw, bh]);
       if (cover > 0.04) console.log(`COVERS DETAIL ${(cover * 100).toFixed(0)}% ${pid}-${pi + 1}#${idx} ${it.speaker}`);
       const tq = isSpeech && speakers[it.speaker] && speakers[it.speaker].kind !== 'offscreen' ? tailGeometry({ id: `${pid}-${pi + 1}`, rect, speakers }, { ...d, x, dy }) : null;
@@ -273,7 +283,7 @@ pages.push({
     { id: '25-1', order: 1, role: '提示', beat: 'Everything Welbuk does', rect: [30, 16, 964, 1080],
       scene: 'Typeset title and feature list grouped by workflow (eight cards).', speakers: {}, dialogue: [] },
     { id: '25-2', order: 2, role: '余韻', beat: 'Deployment and looking ahead', rect: [30, 1110, 964, 346],
-      scene: 'Deployment status chips (Welbuk Cloud available; on-premises, hybrid, air-gapped AI: let's talk), a LOOKING AHEAD box and a closing note.', speakers: {}, dialogue: [] },
+      scene: 'Deployment status chips (Welbuk Cloud available; on-premises, hybrid, air-gapped AI: let\'s talk), a LOOKING AHEAD box and a closing note.', speakers: {}, dialogue: [] },
   ],
 });
 assert(pages.every((p) => p.panels.every((q) => ROLES.includes(q.role))));
@@ -301,5 +311,7 @@ cfg.brand = {
   logo: 'source/brand/welbuk-logo-pink-transparent.png',
   logos: [{ page: '24', x: 844, y: 952, size: 120 }],
 };
-fs.writeFileSync(cfgFile, JSON.stringify(cfg, null, 2) + '\n');
+if (NOSPOT.length) console.log(`NO SPOT (${NOSPOT.length}) - fix with tools/overrides-v2.json, a shorter line or a re-cut panel:\n  ` + NOSPOT.join('\n  '));
+// OUT=path writes a trial config instead of the work's workflow.json (used to test one page first).
+fs.writeFileSync(process.env.OUT || cfgFile, JSON.stringify(cfg, null, 2) + '\n');
 console.log(`Wrote ${pages.length} pages, ${pages.reduce((a, p) => a + p.panels.length, 0)} panels, ${pages.reduce((a, p) => a + p.panels.reduce((b, q) => b + q.dialogue.length, 0), 0)} text items`);

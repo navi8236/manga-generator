@@ -261,6 +261,8 @@ export function createLettering(cast, theme = null) {
         (isCaption && accent && theme.captionBar
           ? `<rect x="${x + 8}" y="${y + 10}" width="5" height="${h - 20}" fill="${accent}"/>`
           : '');
+    // Captions with the brand accent bar (x+8..x+13) start their text clear of the bar.
+    const barInset = isCaption && !label && accent && theme.captionBar ? 7 : 0;
     let offset = 0;
     const content = lines.map((text) => {
       const result = sizedText(text, d, offset);
@@ -274,7 +276,7 @@ export function createLettering(cast, theme = null) {
         lines
           .map(
             (text, i) =>
-              `<text x="${x + (d.compact === true ? 13 : 18)}" y="${(d.compact === true ? y + 8 + Math.round(fontSizeOf(d) * 0.95) : y + 34 - (26 - fontSizeOf(d))) + i * Math.round((32 * fontSizeOf(d)) / 26)}" font-family="${theme?.fontFamily || 'Meiryo,MS Gothic,sans-serif'}" font-size="${fontSizeOf(d)}" fill="black">${content[i]}</text>`,
+              `<text x="${x + (d.compact === true ? 13 : 18) + barInset}" y="${(d.compact === true ? y + 8 + Math.round(fontSizeOf(d) * 0.95) : y + 34 - (26 - fontSizeOf(d))) + i * Math.round((32 * fontSizeOf(d)) / 26)}" font-family="${theme?.fontFamily || 'Meiryo,MS Gothic,sans-serif'}" font-size="${fontSizeOf(d)}" fill="black">${content[i]}</text>`,
           )
           .join('')
       );
