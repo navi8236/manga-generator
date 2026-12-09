@@ -18,14 +18,14 @@
           "speaker": "ravi",
           "text": "I can choose a doctor and book a convenient slot!",
           "rect": [
-            174,
-            38,
-            530,
-            46
+            510,
+            44,
+            370,
+            106
           ],
           "center": [
-            439,
-            61
+            695,
+            97
           ],
           "mouth": [
             441,
@@ -66,14 +66,14 @@
           "speaker": "priya",
           "text": "I don't have an appointment. Can I still see the doctor?",
           "rect": [
-            474,
-            452,
-            495,
-            72
+            60,
+            446,
+            227,
+            170
           ],
           "center": [
-            721.5,
-            488
+            173.5,
+            531
           ],
           "mouth": [
             441,
@@ -85,14 +85,14 @@
           "speaker": "meera",
           "text": "Of course. Let me check the available slots.",
           "rect": [
-            750,
-            560,
-            218,
-            98
+            540,
+            446,
+            332,
+            100
           ],
           "center": [
-            859,
-            609
+            706,
+            496
           ],
           "mouth": [
             702,
@@ -129,7 +129,13 @@
       "protected": [],
       "intent": null,
       "groups": null,
-      "warnings": []
+      "warnings": [
+        {
+          "from": 1,
+          "to": 2,
+          "reason": "左から右へ戻る移動と縦方向の範囲が重なる。段差・余白・人物の配置を目視で検討する。"
+        }
+      ]
     },
     {
       "id": "03-3",
@@ -145,14 +151,14 @@
           "speaker": "meera",
           "text": "Booked visits and walk-ins are organized in one schedule.",
           "rect": [
-            198,
-            894,
-            274,
-            98
+            204,
+            870,
+            259,
+            170
           ],
           "center": [
-            335,
-            943
+            333.5,
+            955
           ],
           "mouth": [
             151,
@@ -195,13 +201,13 @@
           "text": "The team knows who's coming and can prepare in advance.",
           "rect": [
             518,
-            864,
-            418,
-            72
+            870,
+            321,
+            138
           ],
           "center": [
-            727,
-            900
+            678.5,
+            939
           ],
           "mouth": [
             909,

@@ -87,9 +87,26 @@ Trial: page 9 re-lettered with the v2 rules below.
   reading-order reviews (quality mode).
 
 ## Status of welbuk-24
-- Page 9 has been tried with v2. The balloons are round and full size, and no faces are covered.
-- Remaining compromises on page 9, caused by the art:
-  - Panel 3 has no empty area at all; its balloon sits on the screen's pink header bar.
-  - Panel 2's balloon touches the monitor corner.
-- The rest of the book has not been re-lettered yet. The book's `workflow.json` and deliverables
-  are unchanged.
+- **Re-lettered with v2 on 2026-12-09.** All 24 story pages were rebuilt with `tools/build-script.mjs`
+  and pass the repository's `plan` check (faces, reading order). The PDF, reader and pages in
+  `deliverables/` were regenerated.
+- How each of the 117 text items was placed:
+  - 81 by the automatic search: size 26/24, narrow wraps, at most 40% background detail, tails
+    250 px or shorter.
+  - 17 fixed in `tools/overrides-v2.json`, including line breaks and size, after looking at the
+    page:
+    - placed by hand: 02-1, 02-3, 03-2 and 15-3;
+    - corner positions confirmed on inspection: 02-2, 04-2, 04-3, 07-4, 09-3, 10-3, 11-3, 18-1 and
+      22-1.
+  - 6 by the least-cover fallback, which keeps clear of faces and is logged as `FALLBACK`:
+    01-2, 04-4, 05-3, 12-4, 14-3, 18-4.
+  - 13 in the four typeset label panels 19-3, 24-2, 24-3 and 24-4, which keep their v1 layout
+    (`tools/keep-v1-panels.json`).
+- The page art was **not regenerated**. All 25 pages were re-accepted with the same image (hash
+  unchanged), because the acceptance fingerprint includes the lettering layout.
+- Known compromises, all caused by the art leaving no free area:
+  - 01-2: tall narrow balloon down the left edge.
+  - 05-3: two lines at size 20.
+  - 09-3: the balloon sits on the screen's header bar.
+- The repository's independent lettering and reading-order reviews have still not been run on
+  this work.

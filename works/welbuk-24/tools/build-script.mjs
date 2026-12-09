@@ -145,6 +145,8 @@ function busyIndex(pid) {
 // Extra keep-clear rectangles (page coordinates) per panel, e.g. the composited logo.
 const PROTECT = { '24': { 3: [[838, 946, 132, 120]] } };
 // v2 overrides (the v1 file tools/overrides.json was measured for the old compact balloons).
+// Typeset label/caption panels kept with their v1 placement (tools/keep-v1-panels.json).
+const KEEP = JSON.parse(fs.readFileSync(`${W}/tools/keep-v1-panels.json`, 'utf8'));
 const OV = JSON.parse(fs.existsSync(`${W}/tools/overrides-v2.json`) ? fs.readFileSync(`${W}/tools/overrides-v2.json`, 'utf8') : '{}');
 
 // ---- wrapping and placement ----------------------------------------------------------------
@@ -187,7 +189,11 @@ for (const art of artPages) {
     }
     const items = D[pid][pi];
     const placed = [];
-    const dialogue = items.map((it, idx) => {
+    const keepV1 = KEEP.panels[`${pid}-${pi + 1}`];
+    const dialogue = keepV1 ? JSON.parse(JSON.stringify(keepV1)) : items.map((it, idx) => {
+      // A v2 override may also fix the line breaks (cols) and size (fontSize) chosen by hand.
+      const ovi = OV[pid]?.[pi]?.[idx];
+      if (ovi?.cols || ovi?.fontSize) it = { ...it, ...(ovi.cols ? { cols: ovi.cols } : {}), ...(ovi.fontSize ? { fontSize: ovi.fontSize } : {}) };
       const isSpeech = it.speaker !== 'narration' && it.speaker !== 'label';
       // Lettering v2 (2026-12-02, see LETTERING-FINDINGS.md): full-size text (26, falling back to 24)
       // with normal padding, lines wrapped NARROW first so speech balloons come out round like the first
@@ -197,7 +203,7 @@ for (const art of artPages) {
       const WIDTHS = isSpeech ? [190, 220, 250, 290, 340, 400] : [260, 320, 380, 450, 540];
       const widths = WIDTHS.filter((v) => v <= pw - 40);
       const tries = [];
-      for (const fsz of it.fontSize ? [it.fontSize] : [26, 24]) for (const LIM of (process.env.LIMS || '0.02,0.05,0.1,0.2,0.3').split(',').map(Number)) for (const mw of widths) tries.push([fsz, LIM, mw]);
+      for (const fsz of it.fontSize ? [it.fontSize] : [26, 24]) for (const LIM of (process.env.LIMS || '0.02,0.05,0.1,0.2,0.3,0.4').split(',').map(Number)) for (const mw of widths) tries.push([fsz, LIM, mw]);
       let d, bw, bh, x, dy;
       outer: for (const [fsz, LIM, mw] of tries) {
       d = { speaker: it.speaker, text: it.text, textColumns: it.cols ? it.cols.map((c, i, arr) => (i < arr.length - 1 ? c + ' ' : c)) : wrap(it.text, mw, fsz), textDirection: 'horizontal', side: 'left' };
@@ -232,7 +238,7 @@ for (const art of artPages) {
             if (isSpeech && sp && sp.kind !== 'offscreen') {
               const t = tailGeometry(pobj, { ...d, x: xx - px, dy: yy - py });
               // short tails only: the balloon must sit close to the speaker's mouth
-              if (t && Math.hypot(sp.anchor[0] - t.base[0], sp.anchor[1] - t.base[1]) > Number(process.env.TAILMAX || 150)) bad = true;
+              if (t && Math.hypot(sp.anchor[0] - t.base[0], sp.anchor[1] - t.base[1]) > Number(process.env.TAILMAX || 250)) bad = true;
               if (t && (faces.some((f) => segmentEntry(t.base, t.tip, f) !== null) || placed.some((q) => segmentEntry(t.base, t.tip, [q[0] + px, q[1] + py, q[2], q[3]]) !== null))) bad = true;
             }
             if (!bad) for (const q of placed) if (q[4] && segmentEntry(q[4].base, q[4].tip, b) !== null) { bad = true; break; }
@@ -250,6 +256,35 @@ for (const art of artPages) {
         x = best.xx - px; dy = best.yy - py;
       }
       break outer;
+      }
+      if (x === undefined) {
+        // Least-cover fallback: the valid spot (clear of every face, balloon and tail) that covers the least
+        // drawn detail, at 24 or 22. Logged as FALLBACK so the page is inspected; never a fixed corner.
+        let fb = null;
+        const faces = [...Object.values(speakers).filter((q) => q.face).map((q) => q.face), ...(PROTECT[pid]?.[pi] || [])];
+        const hit = (a, b, m = 4) => a[0] < b[0] + b[2] + m && b[0] < a[0] + a[2] + m && a[1] < b[1] + b[3] + m && b[1] < a[1] + a[3] + m;
+        const sp = speakers[it.speaker];
+        for (const fsz of it.fontSize ? [it.fontSize] : [24, 22]) for (const mw of widths) {
+          const dd = { speaker: it.speaker, text: it.text, textColumns: it.cols ? it.cols.map((c, i, arr) => (i < arr.length - 1 ? c + ' ' : c)) : wrap(it.text, mw, fsz), textDirection: 'horizontal', side: 'left' };
+          if (fsz !== 26) dd.fontSize = fsz;
+          const [, , ww, hh] = box({ rect }, { ...dd, x: 0, dy: 0 });
+          for (let yy = py + 10; yy + hh <= py + ph - 10; yy += 6) for (let xx = px + 10; xx + ww <= px + pw - 10; xx += 6) {
+            const b = [xx, yy, ww, hh];
+            if (faces.some((f) => hit(b, f))) continue;
+            if (placed.some((q) => hit(b, [q[0] + px, q[1] + py, q[2], q[3]], 8))) continue;
+            if (placed.some((q) => q[4] && segmentEntry(q[4].base, q[4].tip, b) !== null)) continue;
+            let tail = 0;
+            if (isSpeech && sp && sp.kind !== 'offscreen') {
+              let t;
+              try { t = tailGeometry({ id: `${pid}-${pi + 1}`, rect, speakers }, { ...dd, x: xx - px, dy: yy - py }); } catch { continue; }
+              if (t && (faces.some((f) => segmentEntry(t.base, t.tip, f) !== null) || placed.some((q) => segmentEntry(t.base, t.tip, [q[0] + px, q[1] + py, q[2], q[3]]) !== null))) continue;
+              if (t) tail = Math.hypot(sp.anchor[0] - t.base[0], sp.anchor[1] - t.base[1]);
+            }
+            const score = busy(b) * 1000 + tail * 0.5 + (fsz === 24 ? 0 : 20);
+            if (!fb || score < fb.score) fb = { score, dd, xx, yy, ww, hh };
+          }
+        }
+        if (fb) { d = fb.dd; bw = fb.ww; bh = fb.hh; x = fb.xx - px; dy = fb.yy - py; console.log(`FALLBACK ${pid}-${pi + 1}#${idx} ${it.speaker} covers ${(busy([fb.xx, fb.yy, bw, bh]) * 100).toFixed(0)}%`); }
       }
       if (x === undefined) { x = 14; dy = 14; NOSPOT.push(`${pid}-${pi + 1}#${idx} ${it.speaker}: ${it.text}`); }
       const cover = busy([px + x, py + dy, bw, bh]);

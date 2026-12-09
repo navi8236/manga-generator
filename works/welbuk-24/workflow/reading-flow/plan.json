@@ -20,13 +20,13 @@
             "text": "A busy day at Dr. Ananya's clinic.",
             "rect": [
               221,
-              37,
-              372,
-              46
+              43,
+              464,
+              74
             ],
             "center": [
-              407,
-              60
+              453,
+              80
             ],
             "mouth": null
           }
@@ -51,14 +51,14 @@
             "speaker": "meera",
             "text": "Appointments, patient details, follow-ups... there's always something to manage!",
             "rect": [
-              143,
-              502,
-              328,
-              98
+              55,
+              504,
+              200,
+              200
             ],
             "center": [
-              307,
-              551
+              155,
+              604
             ],
             "mouth": [
               311,
@@ -99,14 +99,14 @@
             "speaker": "meera",
             "text": "The patients have gone home... but we're still here.",
             "rect": [
-              526,
-              502,
-              446,
-              72
+              532,
+              508,
+              267,
+              138
             ],
             "center": [
-              749,
-              538
+              665.5,
+              577
             ],
             "mouth": [
               916,
@@ -159,14 +159,14 @@
             "speaker": "ananya",
             "text": "Our time should belong to patients, not paperwork.",
             "rect": [
-              53,
-              992,
-              538,
-              46
+              377,
+              998,
+              273,
+              138
             ],
             "center": [
-              322,
-              1015
+              513.5,
+              1067
             ],
             "mouth": [
               282,
@@ -240,14 +240,14 @@
             "speaker": "ananya",
             "text": "Meera, I think we've found a better way.",
             "rect": [
-              49,
-              57,
-              434,
-              46
+              55,
+              37,
+              275,
+              100
             ],
             "center": [
-              266,
-              80
+              192.5,
+              87
             ],
             "mouth": [
               212,
@@ -259,14 +259,14 @@
             "speaker": "meera",
             "text": "Tell me more, Doctor!",
             "rect": [
-              307,
-              357,
-              169,
-              72
+              368,
+              37,
+              127,
+              130
             ],
             "center": [
-              391.5,
-              393
+              431.5,
+              102
             ],
             "mouth": [
               338,
@@ -303,7 +303,13 @@
         "protected": [],
         "intent": null,
         "groups": null,
-        "warnings": []
+        "warnings": [
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "左から右へ戻る移動と縦方向の範囲が重なる。段差・余白・人物の配置を目視で検討する。"
+          }
+        ]
       },
       {
         "id": "02-2",
@@ -319,14 +325,14 @@
             "speaker": "ananya",
             "text": "Welbuk connects clinic operations, staff workflows and patient care.",
             "rect": [
-              525,
-              33,
-              446,
-              72
+              531,
+              39,
+              427,
+              130
             ],
             "center": [
-              748,
-              69
+              744.5,
+              104
             ],
             "mouth": null
           },
@@ -335,14 +341,14 @@
             "speaker": "label",
             "text": "Screens shown are illustrative.",
             "rect": [
-              636,
-              429,
-              335,
-              45
+              738,
+              388,
+              233,
+              86
             ],
             "center": [
-              803.5,
-              451.5
+              854.5,
+              431
             ],
             "mouth": null
           }
@@ -371,14 +377,14 @@
             "speaker": "narration",
             "text": "A few weeks later, their clinic is powered by Welbuk.",
             "rect": [
-              49,
-              504,
-              568,
-              46
+              55,
+              508,
+              265,
+              130
             ],
             "center": [
-              333,
-              527
+              187.5,
+              573
             ],
             "mouth": null
           },
@@ -387,14 +393,14 @@
             "speaker": "meera",
             "text": "Appointments, records and follow-ups are easier to manage!",
             "rect": [
-              121,
-              792,
-              542,
-              72
+              470,
+              508,
+              225,
+              146
             ],
             "center": [
-              392,
-              828
+              582.5,
+              581
             ],
             "mouth": [
               424,
@@ -431,7 +437,13 @@
         "protected": [],
         "intent": null,
         "groups": null,
-        "warnings": []
+        "warnings": [
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "左から右へ戻る移動と縦方向の範囲が重なる。段差・余白・人物の配置を目視で検討する。"
+          }
+        ]
       },
       {
         "id": "02-4",
@@ -447,14 +459,14 @@
             "speaker": "ananya",
             "text": "Now we can focus more on our patients.",
             "rect": [
-              181,
-              937,
-              434,
-              46
+              451,
+              931,
+              228,
+              138
             ],
             "center": [
-              398,
-              960
+              565,
+              1000
             ],
             "mouth": [
               397,
@@ -528,14 +540,14 @@
             "speaker": "ravi",
             "text": "I can choose a doctor and book a convenient slot!",
             "rect": [
-              174,
-              38,
-              530,
-              46
+              510,
+              44,
+              370,
+              106
             ],
             "center": [
-              439,
-              61
+              695,
+              97
             ],
             "mouth": [
               441,
@@ -576,14 +588,14 @@
             "speaker": "priya",
             "text": "I don't have an appointment. Can I still see the doctor?",
             "rect": [
-              474,
-              452,
-              495,
-              72
+              60,
+              446,
+              227,
+              170
             ],
             "center": [
-              721.5,
-              488
+              173.5,
+              531
             ],
             "mouth": [
               441,
@@ -595,14 +607,14 @@
             "speaker": "meera",
             "text": "Of course. Let me check the available slots.",
             "rect": [
-              750,
-              560,
-              218,
-              98
+              540,
+              446,
+              332,
+              100
             ],
             "center": [
-              859,
-              609
+              706,
+              496
             ],
             "mouth": [
               702,
@@ -639,7 +651,13 @@
         "protected": [],
         "intent": null,
         "groups": null,
-        "warnings": []
+        "warnings": [
+          {
+            "from": 1,
+            "to": 2,
+            "reason": "左から右へ戻る移動と縦方向の範囲が重なる。段差・余白・人物の配置を目視で検討する。"
+          }
+        ]
       },
       {
         "id": "03-3",
@@ -655,14 +673,14 @@
             "speaker": "meera",
             "text": "Booked visits and walk-ins are organized in one schedule.",
             "rect": [
-              198,
-              894,
-              274,
-              98
+              204,
+              870,
+              259,
+              170
             ],
             "center": [
-              335,
-              943
+              333.5,
+              955
             ],
             "mouth": [
               151,
@@ -705,13 +723,13 @@
             "text": "The team knows who's coming and can prepare in advance.",
             "rect": [
               518,
-              864,
-              418,
-              72
+              870,
+              321,
+              138
             ],
             "center": [
-              727,
-              900
+              678.5,
+              939
             ],
             "mouth": [
               909,
@@ -797,14 +815,14 @@
             "speaker": "family",
             "text": "He needs urgent medical attention!",
             "rect": [
-              110,
-              45,
-              375,
-              46
+              386,
+              39,
+              229,
+              138
             ],
             "center": [
-              297.5,
-              68
+              500.5,
+              108
             ],
             "mouth": [
               298,
@@ -816,14 +834,14 @@
             "speaker": "meera",
             "text": "I'll alert the clinical team immediately.",
             "rect": [
-              494,
-              45,
-              406,
-              46
+              746,
+              39,
+              200,
+              138
             ],
             "center": [
-              697,
-              68
+              846,
+              108
             ],
             "mouth": [
               681,
@@ -894,14 +912,14 @@
             "speaker": "narration",
             "text": "Welbuk supports emergency-priority queue management.",
             "rect": [
-              50,
-              483,
-              410,
-              72
+              56,
+              489,
+              353,
+              130
             ],
             "center": [
-              255,
-              519
+              232.5,
+              554
             ],
             "mouth": null
           }
@@ -926,14 +944,14 @@
             "speaker": "ananya",
             "text": "Bring him in for assessment.",
             "rect": [
-              527,
-              483,
-              322,
-              46
+              533,
+              489,
+              374,
+              70
             ],
             "center": [
-              688,
-              506
+              720,
+              524
             ],
             "mouth": [
               908,
@@ -986,14 +1004,14 @@
             "speaker": "meera",
             "text": "The queue is updated, and everyone knows the next step.",
             "rect": [
-              188,
-              989,
-              509,
-              72
+              196,
+              991,
+              360,
+              92
             ],
             "center": [
-              442.5,
-              1025
+              376,
+              1037
             ],
             "mouth": [
               444,
@@ -1055,14 +1073,14 @@
             "speaker": "ravi",
             "text": "I can check in using this QR code!",
             "rect": [
-              51,
-              95,
-              370,
-              46
+              75,
+              41,
+              278,
+              106
             ],
             "center": [
-              236,
-              118
+              214,
+              94
             ],
             "mouth": [
               216,
@@ -1103,14 +1121,14 @@
             "speaker": "narration",
             "text": "Registration and consent become part of a connected workflow.",
             "rect": [
-              526,
-              35,
-              448,
-              72
+              664,
+              41,
+              304,
+              170
             ],
             "center": [
-              750,
-              71
+              816,
+              126
             ],
             "mouth": null
           }
@@ -1135,14 +1153,14 @@
             "speaker": "raman",
             "text": "I'm not very comfortable using my phone.",
             "rect": [
-              528,
-              458,
-              271,
-              70
+              672,
+              462,
+              281,
+              86
             ],
             "center": [
-              663.5,
-              493
+              812.5,
+              505
             ],
             "mouth": [
               658,
@@ -1154,14 +1172,14 @@
             "speaker": "meera",
             "text": "No problem, sir. I'll help you register.",
             "rect": [
-              718,
-              832,
-              233,
-              70
+              724,
+              856,
+              243,
+              86
             ],
             "center": [
-              834.5,
-              867
+              845.5,
+              899
             ],
             "mouth": [
               817,
@@ -1214,14 +1232,14 @@
             "speaker": "ravi",
             "text": "That was much easier than filling out forms!",
             "rect": [
-              129,
-              992,
-              479,
-              46
+              75,
+              980,
+              227,
+              170
             ],
             "center": [
-              368.5,
-              1015
+              188.5,
+              1065
             ],
             "mouth": [
               369,
@@ -1295,14 +1313,14 @@
             "speaker": "meera",
             "text": "The front desk can track who has arrived.",
             "rect": [
-              49,
-              45,
-              380,
-              72
+              235,
+              39,
+              233,
+              170
             ],
             "center": [
-              239,
-              81
+              351.5,
+              124
             ],
             "mouth": [
               180,
@@ -1343,14 +1361,14 @@
             "speaker": "nurse",
             "text": "Ravi's vitals are recorded.",
             "rect": [
-              526,
-              63,
-              305,
-              46
+              532,
+              39,
+              381,
+              74
             ],
             "center": [
-              678.5,
-              86
+              722.5,
+              76
             ],
             "mouth": [
               628,
@@ -1403,14 +1421,14 @@
             "speaker": "ananya",
             "text": "I can review his observations before the consultation.",
             "rect": [
-              506,
-              531,
-              452,
-              72
+              482,
+              537,
+              210,
+              202
             ],
             "center": [
-              732,
-              567
+              587,
+              638
             ],
             "mouth": [
               397,
@@ -1451,14 +1469,14 @@
             "speaker": "narration",
             "text": "The right information reaches the right team members.",
             "rect": [
-              50,
-              953,
-              585,
-              46
+              116,
+              959,
+              544,
+              106
             ],
             "center": [
-              342.5,
-              976
+              388,
+              1012
             ],
             "mouth": null
           }
@@ -1504,14 +1522,14 @@
             "speaker": "ananya",
             "text": "Hello, Ravi. What brings you in?",
             "rect": [
-              119,
-              48,
-              348,
-              46
+              107,
+              42,
+              434,
+              74
             ],
             "center": [
-              293,
-              71
+              324,
+              79
             ],
             "mouth": [
               295,
@@ -1552,14 +1570,14 @@
             "speaker": "ravi",
             "text": "I've been feeling unusually tired lately.",
             "rect": [
-              77,
-              488,
-              427,
-              46
+              419,
+              584,
+              234,
+              170
             ],
             "center": [
-              290.5,
-              511
+              536,
+              669
             ],
             "mouth": [
               289,
@@ -1612,14 +1630,14 @@
             "speaker": "ananya",
             "text": "Let me review your medical history.",
             "rect": [
-              203,
-              912,
-              230,
-              72
+              227,
+              918,
+              220,
+              138
             ],
             "center": [
-              318,
-              948
+              337,
+              987
             ],
             "mouth": [
               164,
@@ -1661,14 +1679,14 @@
             "speaker": "narration",
             "text": "Clinical information stays organized for the visit and future follow-ups.",
             "rect": [
-              526,
-              906,
-              309,
-              98
+              532,
+              912,
+              360,
+              130
             ],
             "center": [
-              680.5,
-              955
+              712,
+              977
             ],
             "mouth": null
           }
@@ -1727,14 +1745,14 @@
             "speaker": "ananya",
             "text": "May I use a voice assistant to help draft my notes?",
             "rect": [
-              53,
+              353,
               66,
-              542,
-              46
+              234,
+              170
             ],
             "center": [
-              324,
-              89
+              470,
+              151
             ],
             "mouth": [
               278,
@@ -1746,14 +1764,14 @@
             "speaker": "ravi",
             "text": "Yes, I consent.",
             "rect": [
-              485,
-              198,
-              177,
-              46
+              413,
+              252,
+              222,
+              74
             ],
             "center": [
-              573.5,
-              221
+              524,
+              289
             ],
             "mouth": [
               721,
@@ -1806,14 +1824,14 @@
             "speaker": "narration",
             "text": "SpeakADoc is designed to support clinical documentation.",
             "rect": [
-              53,
-              500,
-              342,
-              72
+              59,
+              506,
+              397,
+              100
             ],
             "center": [
-              224,
-              536
+              257.5,
+              556
             ],
             "mouth": null
           }
@@ -1851,14 +1869,14 @@
             "speaker": "narration",
             "text": "The assistant prepares a draft from the conversation.",
             "rect": [
-              528,
-              500,
-              354,
-              72
+              534,
+              506,
+              403,
+              106
             ],
             "center": [
-              705,
-              536
+              735.5,
+              559
             ],
             "mouth": null
           }
@@ -1883,14 +1901,14 @@
             "speaker": "ananya",
             "text": "I'll review everything before completing the record.",
             "rect": [
-              491,
-              983,
-              480,
-              72
+              515,
+              989,
+              222,
+              202
             ],
             "center": [
-              731,
-              1019
+              626,
+              1090
             ],
             "mouth": [
               424,
@@ -1952,14 +1970,14 @@
             "speaker": "dentalpt",
             "text": "This tooth hurts when I chew.",
             "rect": [
-              129,
-              66,
-              323,
-              46
+              87,
+              42,
+              403,
+              74
             ],
             "center": [
-              290.5,
-              89
+              288.5,
+              79
             ],
             "mouth": [
               183,
@@ -2012,14 +2030,14 @@
             "speaker": "dentist",
             "text": "Let's record the exact tooth and what we find.",
             "rect": [
-              526,
-              48,
-              446,
-              72
+              682,
+              42,
+              252,
+              138
             ],
             "center": [
-              749,
-              84
+              808,
+              111
             ],
             "mouth": [
               639,
@@ -2061,14 +2079,14 @@
             "speaker": "dentist",
             "text": "We can document the findings and plan the next steps.",
             "rect": [
-              53,
-              504,
+              57,
               510,
-              72
+              434,
+              100
             ],
             "center": [
-              308,
-              540
+              274,
+              560
             ],
             "mouth": null
           }
@@ -2097,14 +2115,14 @@
             "speaker": "dentalpt",
             "text": "Now I understand which tooth needs attention!",
             "rect": [
-              351,
+              417,
               954,
-              488,
-              46
+              341,
+              106
             ],
             "center": [
-              595,
-              977
+              587.5,
+              1007
             ],
             "mouth": [
               804,
@@ -2178,14 +2196,14 @@
             "speaker": "priya",
             "text": "Distant objects have started looking blurry.",
             "rect": [
-              54,
-              92,
-              398,
-              72
+              60,
+              44,
+              230,
+              138
             ],
             "center": [
-              253,
-              128
+              175,
+              113
             ],
             "mouth": [
               140,
@@ -2238,14 +2256,14 @@
             "speaker": "ophth",
             "text": "Let's check your vision carefully.",
             "rect": [
-              526,
-              86,
-              379,
-              46
+              532,
+              44,
+              259,
+              106
             ],
             "center": [
-              715.5,
-              109
+              661.5,
+              97
             ],
             "mouth": [
               602,
@@ -2286,14 +2304,14 @@
             "speaker": "narration",
             "text": "Specialized findings can be documented in the appropriate clinical format.",
             "rect": [
-              527,
-              508,
-              442,
-              72
+              533,
+              514,
+              396,
+              130
             ],
             "center": [
-              748,
-              544
+              731,
+              579
             ],
             "mouth": null
           }
@@ -2318,14 +2336,14 @@
             "speaker": "priya",
             "text": "Thank you, Doctor. That makes sense.",
             "rect": [
-              504,
-              958,
-              416,
-              46
+              432,
+              1036,
+              205,
+              138
             ],
             "center": [
-              712,
-              981
+              534.5,
+              1105
             ],
             "mouth": [
               714,
@@ -2399,14 +2417,14 @@
             "speaker": "dermpt",
             "text": "This patch looks different from my last visit.",
             "rect": [
-              447,
-              72,
-              489,
-              46
+              441,
+              42,
+              202,
+              202
             ],
             "center": [
-              691.5,
-              95
+              542,
+              143
             ],
             "mouth": [
               691,
@@ -2459,14 +2477,14 @@
             "speaker": "derm",
             "text": "Let's record the exact location.",
             "rect": [
-              232,
-              582,
-              262,
-              72
+              244,
+              516,
+              206,
+              138
             ],
             "center": [
-              363,
-              618
+              347,
+              585
             ],
             "mouth": [
               177,
@@ -2508,14 +2526,14 @@
             "speaker": "narration",
             "text": "Images can help document the finding when clinically appropriate.",
             "rect": [
-              525,
-              504,
-              412,
-              72
+              531,
+              510,
+              385,
+              130
             ],
             "center": [
-              731,
-              540
+              723.5,
+              575
             ],
             "mouth": null
           }
@@ -2540,14 +2558,14 @@
             "speaker": "derm",
             "text": "Now we can review how it has changed.",
             "rect": [
-              417,
-              973,
-              425,
-              46
+              441,
+              979,
+              283,
+              106
             ],
             "center": [
-              629.5,
-              996
+              582.5,
+              1032
             ],
             "mouth": [
               335,
@@ -2609,14 +2627,14 @@
             "speaker": "mother",
             "text": "I'd like to check my child's growth.",
             "rect": [
-              103,
-              40,
-              377,
-              46
+              355,
+              46,
+              222,
+              138
             ],
             "center": [
-              291.5,
-              63
+              466,
+              115
             ],
             "mouth": [
               291,
@@ -2669,14 +2687,14 @@
             "speaker": "paed",
             "text": "Let's review the measurements.",
             "rect": [
-              49,
+              697,
               455,
-              349,
-              46
+              223,
+              138
             ],
             "center": [
-              223.5,
-              478
+              808.5,
+              524
             ],
             "mouth": [
               622,
@@ -2717,14 +2735,14 @@
             "speaker": "narration",
             "text": "Welbuk supports structured children's health workflows.",
             "rect": [
-              49,
-              846,
-              427,
-              72
+              55,
+              852,
+              399,
+              106
             ],
             "center": [
-              262.5,
-              882
+              254.5,
+              905
             ],
             "mouth": null
           }
@@ -2749,14 +2767,14 @@
             "speaker": "mother",
             "text": "It's helpful to see the information together.",
             "rect": [
-              524,
-              846,
-              249,
-              72
+              700,
+              848,
+              270,
+              92
             ],
             "center": [
-              648.5,
-              882
+              835,
+              894
             ],
             "mouth": [
               852,
@@ -2830,14 +2848,14 @@
             "speaker": "ananya",
             "text": "Let's go through the recommended next steps.",
             "rect": [
-              51,
-              66,
-              493,
-              46
+              249,
+              42,
+              215,
+              170
             ],
             "center": [
-              297.5,
-              89
+              356.5,
+              127
             ],
             "mouth": [
               190,
@@ -2878,14 +2896,14 @@
             "speaker": "narration",
             "text": "Prescriptions are recorded as part of the clinical visit.",
             "rect": [
-              620,
-              36,
-              353,
-              72
+              626,
+              42,
+              301,
+              138
             ],
             "center": [
-              796.5,
-              72
+              776.5,
+              111
             ],
             "mouth": null
           }
@@ -2910,14 +2928,14 @@
             "speaker": "ananya",
             "text": "I'll review the prescription before issuing it.",
             "rect": [
-              760,
-              554,
-              205,
-              98
+              658,
+              542,
+              301,
+              138
             ],
             "center": [
-              862.5,
-              603
+              808.5,
+              611
             ],
             "mouth": [
               414,
@@ -2959,13 +2977,13 @@
             "text": "I won't need to worry about misplacing the paper.",
             "rect": [
               621,
-              997,
-              308,
-              72
+              931,
+              223,
+              170
             ],
             "center": [
-              775,
-              1033
+              732.5,
+              1016
             ],
             "mouth": [
               507,
@@ -3027,14 +3045,14 @@
             "speaker": "pharmacist",
             "text": "Let's check the medicine stock.",
             "rect": [
-              210,
-              37,
-              345,
-              46
+              480,
+              43,
+              237,
+              106
             ],
             "center": [
-              382.5,
-              60
+              598.5,
+              96
             ],
             "mouth": [
               384,
@@ -3075,14 +3093,14 @@
             "speaker": "narration",
             "text": "Inventory is tracked by batch and expiry.",
             "rect": [
-              54,
-              466,
-              376,
-              72
+              60,
+              472,
+              282,
+              100
             ],
             "center": [
-              242,
-              502
+              201,
+              522
             ],
             "mouth": null
           }
@@ -3107,14 +3125,14 @@
             "speaker": "pharmacist",
             "text": "We'll dispense from the appropriate batch.",
             "rect": [
-              528,
-              466,
-              400,
-              72
+              716,
+              468,
+              254,
+              119
             ],
             "center": [
-              728,
-              502
+              843,
+              527.5
             ],
             "mouth": [
               667,
@@ -3155,14 +3173,14 @@
             "speaker": "narration",
             "text": "Dispensing and inventory remain connected.",
             "rect": [
-              360,
-              978,
-              478,
-              46
+              426,
+              984,
+              365,
+              106
             ],
             "center": [
-              599,
-              1001
+              608.5,
+              1037
             ],
             "mouth": null
           }
@@ -3208,14 +3226,14 @@
             "speaker": "ananya",
             "text": "I'd like you to complete these tests.",
             "rect": [
-              52,
-              162,
-              381,
-              46
+              70,
+              66,
+              229,
+              138
             ],
             "center": [
-              242.5,
-              185
+              184.5,
+              135
             ],
             "mouth": [
               187,
@@ -3256,14 +3274,14 @@
             "speaker": "labtech",
             "text": "The test order is here.",
             "rect": [
-              526,
-              120,
-              262,
-              46
+              532,
+              60,
+              229,
+              106
             ],
             "center": [
-              657,
-              143
+              646.5,
+              113
             ],
             "mouth": [
               647,
@@ -3304,14 +3322,14 @@
             "speaker": "ravi",
             "text": "Will the clinic receive the report?",
             "rect": [
-              528,
-              484,
-              228,
-              72
+              532,
+              488,
+              205,
+              130
             ],
             "center": [
-              642,
-              520
+              634.5,
+              553
             ],
             "mouth": [
               647,
@@ -3324,13 +3342,13 @@
             "text": "The report will be updated through the workflow.",
             "rect": [
               690,
-              596,
-              143,
-              145
+              630,
+              165,
+              173
             ],
             "center": [
-              761.5,
-              668.5
+              772.5,
+              716.5
             ],
             "mouth": [
               896,
@@ -3384,13 +3402,13 @@
             "text": "Orders and reports remain linked to the patient's care.",
             "rect": [
               490,
-              954,
-              442,
-              72
+              960,
+              296,
+              138
             ],
             "center": [
-              711,
-              990
+              638,
+              1029
             ],
             "mouth": null
           }
@@ -3449,14 +3467,14 @@
             "speaker": "ananya",
             "text": "I'd like a specialist to review your case.",
             "rect": [
-              126,
-              56,
-              436,
-              46
+              402,
+              44,
+              198,
+              170
             ],
             "center": [
-              344,
-              79
+              501,
+              129
             ],
             "mouth": [
               345,
@@ -3509,14 +3527,14 @@
             "speaker": "narration",
             "text": "Welbuk supports structured referral workflows.",
             "rect": [
-              690,
-              605,
-              241,
-              98
+              660,
+              515,
+              301,
+              138
             ],
             "center": [
               810.5,
-              654
+              584
             ],
             "mouth": null
           }
@@ -3541,14 +3559,14 @@
             "speaker": "ananya",
             "text": "This helps us track the referral's progress.",
             "rect": [
-              54,
-              895,
-              385,
-              72
+              60,
+              901,
+              336,
+              106
             ],
             "center": [
-              246.5,
-              931
+              228,
+              954
             ],
             "mouth": null
           }
@@ -3577,14 +3595,14 @@
             "speaker": "narration",
             "text": "The goal is better coordination between care providers.",
             "rect": [
-              526,
-              895,
-              437,
-              72
+              550,
+              901,
+              380,
+              138
             ],
             "center": [
-              744.5,
-              931
+              740,
+              970
             ],
             "mouth": null
           }
@@ -3630,14 +3648,14 @@
             "speaker": "meera",
             "text": "Your consultation bill is ready.",
             "rect": [
-              405,
-              54,
-              343,
-              46
+              633,
+              126,
+              197,
+              138
             ],
             "center": [
-              576.5,
-              77
+              731.5,
+              195
             ],
             "mouth": [
               579,
@@ -3690,14 +3708,14 @@
             "speaker": "narration",
             "text": "Billing information is organized in one place.",
             "rect": [
-              51,
-              502,
-              266,
-              72
+              57,
+              508,
+              332,
+              106
             ],
             "center": [
-              184,
-              538
+              223,
+              561
             ],
             "mouth": null
           }
@@ -3722,14 +3740,14 @@
             "speaker": "ravi",
             "text": "I'll pay by QR.",
             "rect": [
-              701,
-              610,
-              168,
-              46
+              707,
+              586,
+              211,
+              74
             ],
             "center": [
-              785,
-              633
+              812.5,
+              623
             ],
             "mouth": [
               639,
@@ -3770,14 +3788,14 @@
             "speaker": "meera",
             "text": "Payment received. Here's your receipt.",
             "rect": [
-              57,
-              984,
-              432,
-              46
+              393,
+              1056,
+              198,
+              170
             ],
             "center": [
-              273,
-              1007
+              492,
+              1141
             ],
             "mouth": [
               276,
@@ -3839,14 +3857,14 @@
             "speaker": "narration",
             "text": "It's the end of another busy day.",
             "rect": [
-              122,
-              38,
-              358,
-              46
+              62,
+              44,
+              416,
+              70
             ],
             "center": [
-              301,
-              61
+              270,
+              79
             ],
             "mouth": null
           }
@@ -3871,14 +3889,14 @@
             "speaker": "meera",
             "text": "Today's collections and balances are ready for review.",
             "rect": [
-              526,
-              62,
-              415,
-              72
+              706,
+              44,
+              234,
+              202
             ],
             "center": [
-              733.5,
-              98
+              823,
+              145
             ],
             "mouth": [
               648,
@@ -3919,14 +3937,14 @@
             "speaker": "narration",
             "text": "Clinic finances are easier to track and reconcile.",
             "rect": [
-              428,
-              512,
-              539,
-              46
+              476,
+              518,
+              290,
+              138
             ],
             "center": [
-              697.5,
-              535
+              621,
+              587
             ],
             "mouth": null
           }
@@ -3951,14 +3969,14 @@
             "speaker": "ananya",
             "text": "A much better way to end the day.",
             "rect": [
-              746,
-              928,
-              218,
-              72
+              712,
+              930,
+              255,
+              100
             ],
             "center": [
-              855,
-              964
+              839.5,
+              980
             ],
             "mouth": [
               430,
@@ -4032,14 +4050,14 @@
             "speaker": "admin",
             "text": "We're expanding. Can one platform support our locations?",
             "rect": [
-              51,
-              47,
-              389,
-              72
+              231,
+              41,
+              262,
+              170
             ],
             "center": [
-              245.5,
-              83
+              362,
+              126
             ],
             "mouth": [
               196,
@@ -4080,14 +4098,14 @@
             "speaker": "label",
             "text": "CLOUD — AVAILABLE",
             "rect": [
-              526,
-              35,
-              256,
-              46
+              532,
+              41,
+              188,
+              106
             ],
             "center": [
-              654,
-              58
+              626,
+              94
             ],
             "mouth": null
           },
@@ -4096,14 +4114,14 @@
             "speaker": "narration",
             "text": "Welbuk Cloud is available today.",
             "rect": [
-              526,
-              89,
-              351,
-              46
+              700,
+              365,
+              240,
+              106
             ],
             "center": [
-              701.5,
-              112
+              820,
+              418
             ],
             "mouth": null
           }
@@ -4230,14 +4248,14 @@
             "speaker": "label",
             "text": "AIR-GAPPED AI — LET'S TALK",
             "rect": [
-              51,
-              934,
-              352,
-              46
+              57,
+              940,
+              439,
+              74
             ],
             "center": [
-              227,
-              957
+              276.5,
+              977
             ],
             "mouth": null
           },
@@ -4246,14 +4264,14 @@
             "speaker": "narration",
             "text": "Need AI that stays inside your walls? Let's talk.",
             "rect": [
-              411,
-              934,
-              511,
-              46
+              609,
+              940,
+              355,
+              106
             ],
             "center": [
-              666.5,
-              957
+              786.5,
+              993
             ],
             "mouth": null
           }
@@ -4305,14 +4323,14 @@
             "speaker": "narration",
             "text": "Good care depends on the people behind it.",
             "rect": [
-              53,
-              37,
-              464,
-              46
+              59,
+              43,
+              326,
+              106
             ],
             "center": [
-              285,
-              60
+              222,
+              96
             ],
             "mouth": null
           }
@@ -4337,14 +4355,14 @@
             "speaker": "nurse",
             "text": "My attendance is recorded.",
             "rect": [
-              53,
-              545,
-              304,
-              46
+              59,
+              527,
+              380,
+              74
             ],
             "center": [
-              205,
-              568
+              249,
+              564
             ],
             "mouth": [
               186,
@@ -4385,14 +4403,14 @@
             "speaker": "admin",
             "text": "I can review staff records and requests here.",
             "rect": [
+              749,
               527,
-              527,
-              354,
-              72
+              211,
+              160
             ],
             "center": [
-              704,
-              563
+              854.5,
+              607
             ],
             "mouth": [
               681,
@@ -4433,14 +4451,14 @@
             "speaker": "narration",
             "text": "Every role has its responsibilities and appropriate access.",
             "rect": [
-              53,
-              1006,
-              557,
-              72
+              209,
+              1012,
+              481,
+              106
             ],
             "center": [
-              331.5,
-              1042
+              449.5,
+              1065
             ],
             "mouth": null
           }
@@ -4486,14 +4504,14 @@
             "speaker": "ravi",
             "text": "I can keep track of my visit details.",
             "rect": [
-              238,
+              70,
               42,
-              387,
-              46
+              191,
+              138
             ],
             "center": [
-              431.5,
-              65
+              165.5,
+              111
             ],
             "mouth": [
               434,
@@ -4534,14 +4552,14 @@
             "speaker": "narration",
             "text": "Relevant health information can remain accessible to the patient.",
             "rect": [
-              52,
+              58,
               536,
-              357,
-              72
+              274,
+              170
             ],
             "center": [
-              230.5,
-              572
+              195,
+              621
             ],
             "mouth": null
           }
@@ -4566,14 +4584,14 @@
             "speaker": "ravi",
             "text": "I almost forgot my follow-up!",
             "rect": [
-              88,
-              893,
-              323,
-              46
+              100,
+              845,
+              230,
+              106
             ],
             "center": [
-              249.5,
-              916
+              215,
+              898
             ],
             "mouth": [
               216,
@@ -4614,14 +4632,14 @@
             "speaker": "ananya",
             "text": "Welcome back, Ravi. Let's review your progress.",
             "rect": [
-              544,
+              598,
               839,
-              425,
-              72
+              368,
+              106
             ],
             "center": [
-              756.5,
-              875
+              782,
+              892
             ],
             "mouth": [
               810,
@@ -4683,14 +4701,14 @@
             "speaker": "ravi",
             "text": "Healthcare isn't just about my appointments.",
             "rect": [
-              52,
-              35,
-              333,
-              72
+              58,
+              41,
+              387,
+              100
             ],
             "center": [
-              218.5,
-              71
+              251.5,
+              91
             ],
             "mouth": [
               199,
@@ -4743,14 +4761,14 @@
             "speaker": "partner",
             "text": "Each of us has different health needs.",
             "rect": [
-              526,
-              71,
-              427,
-              46
+              652,
+              77,
+              218,
+              138
             ],
             "center": [
-              739.5,
-              94
+              761,
+              146
             ],
             "mouth": [
               608,
@@ -4793,13 +4811,13 @@
             "text": "Family and children's wellness features are part of Welbuk Health.",
             "rect": [
               478,
-              540,
-              488,
-              72
+              546,
+              456,
+              100
             ],
             "center": [
-              722,
-              576
+              706,
+              596
             ],
             "mouth": null
           }
@@ -4824,14 +4842,14 @@
             "speaker": "label",
             "text": "LOOKING AHEAD",
             "rect": [
-              52,
-              923,
-              199,
-              46
+              58,
+              929,
+              250,
+              74
             ],
             "center": [
-              151.5,
-              946
+              183,
+              966
             ],
             "mouth": null
           },
@@ -4840,14 +4858,14 @@
             "speaker": "narration",
             "text": "Next: a more complete way to manage family wellness.",
             "rect": [
-              262,
-              923,
-              572,
-              46
+              556,
+              929,
+              406,
+              106
             ],
             "center": [
-              548,
-              946
+              759,
+              982
             ],
             "mouth": null
           }
@@ -4899,14 +4917,14 @@
             "speaker": "label",
             "text": "LOOKING AHEAD",
             "rect": [
-              58,
-              43,
-              199,
-              46
+              64,
+              49,
+              250,
+              74
             ],
             "center": [
-              157.5,
-              66
+              189,
+              86
             ],
             "mouth": null
           },
@@ -4915,14 +4933,14 @@
             "speaker": "narration",
             "text": "Life doesn't always happen in one city.",
             "rect": [
-              58,
-              97,
-              425,
-              46
+              64,
+              139,
+              293,
+              106
             ],
             "center": [
-              270.5,
-              120
+              210.5,
+              192
             ],
             "mouth": null
           }
@@ -4961,13 +4979,13 @@
             "text": "What if I could find trusted connected care here too?",
             "rect": [
               545,
-              55,
-              417,
-              72
+              49,
+              383,
+              106
             ],
             "center": [
-              753.5,
-              91
+              736.5,
+              102
             ],
             "mouth": [
               773,
@@ -5008,14 +5026,14 @@
             "speaker": "narration",
             "text": "The goal: appropriate record sharing with patient permission.",
             "rect": [
-              527,
-              534,
-              421,
-              72
+              533,
+              540,
+              320,
+              138
             ],
             "center": [
-              737.5,
-              570
+              693,
+              609
             ],
             "mouth": null
           }
@@ -5040,14 +5058,14 @@
             "speaker": "specialist",
             "text": "Let's continue your care with the information you've chosen to share.",
             "rect": [
-              388,
-              965,
-              232,
-              124
+              394,
+              971,
+              229,
+              234
             ],
             "center": [
-              504,
-              1027
+              508.5,
+              1088
             ],
             "mouth": [
               320,
@@ -5110,13 +5128,13 @@
             "text": "Behind every patient visit is an entire care team.",
             "rect": [
               138,
-              38,
-              524,
-              46
+              44,
+              398,
+              106
             ],
             "center": [
-              400,
-              61
+              337,
+              97
             ],
             "mouth": null
           }
